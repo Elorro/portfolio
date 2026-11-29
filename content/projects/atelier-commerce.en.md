@@ -33,6 +33,7 @@ metrics:
     epistemic: medido
     source: "Author's manual test: end-to-end purchase with a test card on atelier-commerce.vercel.app"
     as_of: '2026-11-02'
+    recompute: 'Open https://atelier-commerce.vercel.app, add a product to the cart and complete the Stripe checkout with a test card; the order must be confirmed.'
 honest_limit: "Demo project: the catalog is test data with no real inventory or real users, and payments use Stripe in test mode. The public /api/readiness endpoint returns 503 with ok:false (NEXT_PUBLIC_APP_URL is missing or not HTTPS, and the Stripe key is not live), observed on 2026-11-02 and again on 2026-11-28: by its own criteria the application is not ready for real production. The order-reconciliation cron job is unverified. The repository is private and has no CI or LICENSE; that is why the test count is declared: it cannot be recomputed from a public repository."
 live_caveat: "Stripe is in test mode: no real money is charged and you must pay with a test card."
 ---
