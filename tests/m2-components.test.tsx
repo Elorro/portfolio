@@ -9,6 +9,7 @@ import { Freshness, isStale } from '@/components/client/Freshness';
 import { languageHref } from '@/components/client/LanguageLink';
 import { aggregateHero } from '@/content/aggregate';
 import { Hero } from '@/components/Hero';
+import { About } from '@/components/About';
 import type { ContentDocument } from '@/content/schema';
 
 const base: ContentDocument = {
@@ -19,6 +20,15 @@ const base: ContentDocument = {
 const measured = { id: 'tests_passing', label: 'Tests', value: 4, epistemic: 'medido' as const, source: 'Synthetic command', as_of: '2026-10-30', n: 8, recompute: 'npm test' };
 
 describe('M2 synchronous rendering', () => {
+  it('renders each locale AI disclosure as the final paragraph in About', () => {
+    for (const dictionary of [es, en]) {
+      const html = renderToString(<About dictionary={dictionary} />);
+      const paragraphs = html.match(/<p>.*?<\/p>/g) ?? [];
+      expect(paragraphs.at(-1)).toBe(`<p>${dictionary.aiDisclosure}</p>`);
+      expect(html.endsWith('</section>')).toBe(true);
+    }
+  });
+
   it('renders both epistemic badges, source, date, n and recompute conditionally', () => {
     const html = renderToString(<MetricItem metric={measured} dictionary={es} />);
     expect(html).toContain('Medido'); expect(html).toContain('dateTime="2026-10-30"');
