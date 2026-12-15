@@ -16,7 +16,7 @@ export const es = {
   licenseNote: 'Código bajo licencia MIT. Textos y currículum: © 2026 Luis Alfredo Araque Ovalle, todos los derechos reservados.',
   fixtureBanner: 'Contenido de ejemplo — no es información real',
   backToProject: 'Volver a la tarjeta del proyecto',
-  fixtureCvPending: '[FIXTURE] CV pendiente',
+  fixtureCvPending: 'Currículum no disponible en esta vista de ejemplo',
   noMeasuredData: 'sin datos medidos',
   oldestMeasured: 'Dato medido más antiguo',
   measuredLegend: 'Número producido por un comando o test ejecutado por el autor en la fecha indicada; si existe, se muestra el comando de recálculo.',
