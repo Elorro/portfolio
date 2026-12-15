@@ -18,7 +18,7 @@ export const en = {
   licenseNote: 'Code under the MIT license. Text and résumé: © 2026 Luis Alfredo Araque Ovalle, all rights reserved.',
   fixtureBanner: 'Sample content — not real information',
   backToProject: 'Back to project card',
-  fixtureCvPending: '[FIXTURE] CV pending',
+  fixtureCvPending: 'Résumé not available in this example view',
   noMeasuredData: 'no measured data',
   oldestMeasured: 'Oldest measured data',
   measuredLegend: 'Number produced by a command or test run by the author on the stated date; the recompute command is shown when available.',
