@@ -27,8 +27,8 @@ metrics:
     label: Pruebas aprobadas (API y web, suma)
     value: 139
     epistemic: medido
-    source: "pet-pulse@1f44ec0: 84 aprobadas, Python 3.12.16, medido el 2026-11-27; pet-pulse-web@41b8dc0: 55 aprobadas en 10 archivos, Node v22.23.1, medido el 2026-11-24; suma de las dos suites"
-    as_of: '2026-11-24'
+    source: 'pet-pulse@1f44ec0: 84 aprobadas; pet-pulse-web@41b8dc0: 55 aprobadas; suma de las dos suites'
+    as_of: '2026-12-19'
     recompute: 'API, en pet-pulse: .venv/bin/python -m pytest -q · web, en pet-pulse-web: pnpm test'
   - id: api_operations
     label: Operaciones que expone la API (OpenAPI)
@@ -41,9 +41,10 @@ metrics:
     label: Demo en vivo verificada a mano
     value: 1
     epistemic: medido
-    source: 'prueba manual del autor sobre https://petpulseweb.vercel.app/'
-    as_of: '2026-11-02'
+    source: 'prueba manual'
+    as_of: '2026-12-19'
     recompute: 'abrir https://petpulseweb.vercel.app/ y comprobar que carga'
 honest_limit: "Proyecto personal en desarrollo activo: las cifras son una foto fechada y cambian con cada merge. El reconocimiento biométrico de mascotas está planteado en la documentación pero no está implementado. El listado de notificaciones de la API ordena por created_at DESC, id DESC sin un desempate cronológico estable: en PostgreSQL un empate es improbable pero posible, y un test lo mostró de forma intermitente (se corrigió en el test, no en producción). La ficha reúne dos repositorios, la API y la web, y solo enlaza el de la API; el de la web (Elorro/pet-pulse-web) se cita en las fuentes de las métricas."
+live_caveat: "La demo corre en planes gratuitos: la base de datos en Supabase puede estar pausada y, mientras lo esté, la demo no responde hasta que se reactive. Tras reactivarla, la primera carga puede tardar."
 case_study: false
 ---
