@@ -26,7 +26,7 @@ metrics:
     value: 379
     epistemic: medido
     source: 'voice-agent-postop@291587e; venv limpio, con el dataset presente'
-    as_of: '2026-11-15'
+    as_of: '2026-12-19'
     recompute: 'DATASET_DIR=./dataset python3 -m pytest tests/ -q'
   - id: policy_recall_red
     label: Recall de banderas rojas (dev set sintético, in-sample)

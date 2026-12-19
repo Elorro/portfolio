@@ -27,7 +27,7 @@ metrics:
     value: 126
     epistemic: medido
     source: 'hypertension-ml-system@c704716; .venv with Python 3.14.10, with the CSV and the .pkl files present: 111 unmarked, 6 requires_artifacts and 9 requires_data'
-    as_of: '2026-11-13'
+    as_of: '2026-12-19'
     recompute: python -m pytest tests/ -q
   - id: auc_with_bp
     label: AUC, cardiovascular risk with blood pressure (A′, test)
@@ -65,11 +65,11 @@ metrics:
     label: Live demo checked by hand
     value: 1
     epistemic: medido
-    source: "author's manual check: the dashboard loads and works after the cold start (~2 min)"
-    as_of: '2026-11-02'
+    source: 'manual check'
+    as_of: '2026-12-19'
     recompute: 'open https://hypertensionmlsystem.streamlit.app/, press the wake-up button if shown, and wait for it to load'
 honest_limit: "A machine-learning engineering demo, not a clinical tool: there is no external or temporal validation (a single Kaggle dataset), no fairness analysis by sex or age, and the dataset's sex coding is an inference. The model without blood pressure (B1) discriminates only modestly: AUC 0.6955 and an accuracy just 3.35 points above always predicting the majority class; at a 0.5 threshold it leaves 3,257 false negatives against 1,458 true positives, which is why the API returns no class for B1. The test set had already been observed in the first run (DT-1): model selection did not use it, but it is not a virgin holdout, and the bootstrap interval bounds the test's sampling noise, not partition noise. Probabilities have no post-hoc calibration. The Kaggle CSV is not redistributed (unknown license), so reproducing the training requires downloading it, and 9 of the 126 tests need it and only run locally. The public API has no authentication or rate limiting. The demos run on free plans with cold starts (see the demo notice)."
-live_caveat: 'The demo runs on free plans: the Streamlit dashboard takes about 2 minutes to wake up and the Render API took 42–83 s from cold (7 measurements); the two cold starts can chain. If it does not respond, the repository explains how to run it locally.'
+live_caveat: "The demo runs on free plans: the Streamlit dashboard takes about 2 minutes to wake up and, once inside, you must press the button that starts the API. The Render API took 42–83 s from cold (7 measurements) and the two cold starts can chain. If it does not respond, the repository explains how to run it locally."
 case_study: true
 ---
 # Summary
