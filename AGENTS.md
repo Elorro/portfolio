@@ -22,7 +22,7 @@ dependencia, DETENTE y pregunta; no lo resuelvas en silencio.
 - Prohibido output: 'export'. Sin MDX, CMS, base de datos ni API routes.
 
 ## Verificación
-- Node 26.x (.nvmrc). Si nvm no está, usa `npx --yes --package=node@26.13.0 --call '...'`.
+- Node 26.x (.nvmrc). Sin nvm ni red, antepón en CADA comando: export PATH="$HOME/.local/node/node-v26.13.0-linux-x64/bin:$PATH"; hash -r. No uses npx (requiere red).
 - `npm run verify` debe salir con 0 antes de dar un hito por terminado.
 - Cada criterio de aceptación se demuestra con salida literal de comandos, no con
   afirmaciones. Una respuesta 200 no prueba que un proxy no se ejecute.
