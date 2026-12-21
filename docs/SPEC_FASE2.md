@@ -176,8 +176,8 @@ Playwright + axe contra `next start`, Lighthouse CI, link-check.
      Contacto/CV, selector, islas de motion.
   M3 Contenido real (lo redactan el autor y el chat; Codex solo integra): 4
      centrales (voice-agent-postop, hypertension-ml-system, hurst-terminal, Pet
-     Pulse), Atelier Commerce y Nexus C2 como cards cortas, IRIS como mención.
-  M4 Gráficas y case study de hypertension.
+     Pulse), Atelier Commerce como card corta. Nexus C2 e IRIS quedan fuera de v1 (decisión del 2026-12-13).
+  M4 Gráficas (H(t) de hurst y calibración de hypertension). El cuerpo del case study de hypertension se escribió en M3.
   M5 CI completo, despliegue en Vercel, README honesto.
   v1 = M1 + M2 + M3 + M5. M4 entra inmediatamente después, sujeto a la
   precondición de la sección 11.
