@@ -6,6 +6,7 @@ import { calibrationPoints, hurstPath, hurstSegments, hurstSummary, substituteTo
 import { validateCalibration, validateHurst, type CalibrationData, type HurstData } from '../src/charts/data';
 import { CalibrationChart } from '../src/components/CalibrationChart';
 import { HurstRegimeChart } from '../src/components/HurstRegimeChart';
+import { formatChartNumber } from '../src/charts/format';
 import { es } from '../src/i18n/dictionaries/es';
 
 const fixture = async <T,>(name: string) => JSON.parse(await readFile(path.join(process.cwd(), `tests/fixtures/charts/${name}.json`), 'utf8')) as T;
@@ -45,6 +46,12 @@ describe('server charts', () => {
   });
   it('substitutes all provided tokens', () => {
     expect(substituteTokens('n={n} ECE={ece} min={min} at={minTime}', { n: 4, ece: '0,1', min: '0,2', minTime: '10:01' })).toBe('n=4 ECE=0,1 min=0,2 at=10:01');
+  });
+  it('formats ECE to four decimals and the Hurst minimum to three', () => {
+    expect(formatChartNumber(0.0079, 'es', 3)).toBe('0,0079');
+    expect(formatChartNumber(0.0079, 'en', 3)).toBe('0.0079');
+    expect(formatChartNumber(0.35, 'es', 3)).toBe('0,350');
+    expect(formatChartNumber(0.35, 'en', 3)).toBe('0.350');
   });
   it('summarizes the real data without literal chart values', async () => {
     const data = validateHurst(await fixture<unknown>('hurst'));

@@ -65,7 +65,7 @@ export const es = {
   returnHome: 'Volver al inicio',
   hurstTitle: 'H(t) de NVDA, replay del FOMC del 2026-06-17',
   hurstDesc: 'Exponente de Hurst estimado con DFA sobre barras de 1 minuto y ventana de 120 barras. Las primeras 120 barras no tienen valor.',
-  hurstCaption: 'Replay de una sola sesión (NVDA, barras de 1 minuto, ventana de 120 barras). Una sesión no es un patrón: ver el límite conocido del proyecto. La línea punteada marca las 14:00 ET; bar_ts es el inicio de cada minuto. Horas en ET (UTC−4, EDT).',
+  hurstCaption: 'Replay de una sola sesión (NVDA, barras de 1 minuto, ventana de 120 barras). Es una de las dos sesiones FOMC, de tres, cuyo mínimo cae a las 14:00 ET; en la de septiembre no cayó (mínimo a las 11:42 ET, cifra declarada, sin datos en el repositorio). La hipótesis se registró después de esta sesión, así que no es una prueba. La línea punteada marca las 14:00 ET; bar_ts es el inicio de cada minuto. Horas en ET (UTC−4, EDT).',
   hurstGap: 'Sin H: ventana incompleta',
   hurstAxisX: 'Hora ET (UTC−4, EDT), inicio de cada minuto',
   hurstAxisY: 'H (DFA)',
