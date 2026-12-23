@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { getSiteUrl } from '@/config/site';
 import { isLocale, locales, type Locale } from '@/i18n/config';
 import '@/styles/globals.css';
-import { MotionProvider } from '@/components/client/MotionProvider';
 import { FixtureBanner } from '@/components/FixtureBanner';
 import { es } from '@/i18n/dictionaries/es';
 import { en } from '@/i18n/dictionaries/en';
@@ -55,7 +54,7 @@ export default async function LanguageLayout({
       <head dangerouslySetInnerHTML={{ __html: `<link rel="alternate" hreflang="es" href="${siteUrl}/es"><link rel="alternate" hreflang="en" href="${siteUrl}/en"><link rel="alternate" hreflang="x-default" href="${siteUrl}/en">` }} />
       <body>
         {process.env.CONTENT_SOURCE === 'fixtures' ? <FixtureBanner dictionary={lang === 'es' ? es : en} /> : null}
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );
