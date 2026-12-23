@@ -52,7 +52,8 @@ describe('server charts', () => {
     expect(formatChartNumber(0.0079, 'en', 4)).toBe('0.0079');
     expect(formatChartNumber(0.35, 'es', 3)).toBe('0,350');
     expect(formatChartNumber(0.35, 'en', 3)).toBe('0.350');
-    expect(formatChartNumber(0.005, 'es', 3)).toBe('0,005');
+    expect(formatChartNumber(0.0079, 'es', 3)).toBe('0,008');
+    expect(formatChartNumber(0.0079, 'en', 3)).toBe('0.008');
   });
   it('summarizes the real data without literal chart values', async () => {
     const data = validateHurst(await fixture<unknown>('hurst'));
