@@ -63,7 +63,6 @@ body {
 .project-large { width: 100%; }
 .project-medium { width: 100%; }
 .project-small { height: 100%; }
-.project-tilt { transform-style: preserve-3d; }
 .project-card h3 { font-size: 1.5rem; }
 .project-card h4 { margin-bottom: .4rem; }
 .stack-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
@@ -97,12 +96,11 @@ body {
 .chart-figure th, .chart-figure td { padding: .35rem .5rem; border-bottom: 1px solid var(--border); }
 @media (min-width: 768px) {
   .central-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .central-grid > .project-tilt:has(.project-large) { grid-column: 1 / -1; }
+  .central-grid > .project-large { grid-column: 1 / -1; }
   .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) { .support-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-glow { animation: hero-drift 22s ease-in-out infinite alternate; }
 }
-@media (hover: none) { .project-tilt { transform: none !important; } }
 @keyframes hero-drift { to { transform: rotateX(20deg) rotateZ(2deg) scale(1.04); } }

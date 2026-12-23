@@ -1,6 +1,5 @@
 import type { ContentDocument } from '@/content/schema';
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { TiltCard } from './client/TiltCard';
 import { MetricItem } from './MetricItem';
 import { MarkdownBody } from './MarkdownBody';
 
@@ -21,5 +20,5 @@ export function ProjectCard({ item, dictionary, body = '', variant = 'small', la
     {item.case_study && body ? <details><summary>{dictionary.openDetails}</summary><MarkdownBody body={body} /></details> : null}
     {chart}
   </article>;
-  return variant === 'large' || variant === 'medium' ? <TiltCard className="project-tilt">{content}</TiltCard> : content;
+  return content;
 }
