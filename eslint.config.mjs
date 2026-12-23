@@ -20,10 +20,13 @@ export default defineConfig([
         paths: [
           { name: 'zod', message: 'Client islands must not import content validation dependencies.' },
           { name: 'gray-matter', message: 'Client islands must not import content parsing dependencies.' },
+          { name: 'd3-scale', message: 'Charts are server rendered.' },
+          { name: 'd3-shape', message: 'Charts are server rendered.' },
         ],
         patterns: [
           { group: ['node:*'], message: 'Client islands must not import Node.js modules.' },
           { group: ['**/content/validate', '**/content/load', '**/content/check'], message: 'Client islands must not import server content modules.' },
+          { group: ['**/charts/**', 'src/charts/**'], message: 'Chart data and rendering helpers are server only.' },
         ],
       }],
     },

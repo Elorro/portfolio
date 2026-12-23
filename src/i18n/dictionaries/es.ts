@@ -63,6 +63,19 @@ export const es = {
   aiDisclosure: 'Este sitio y los proyectos que muestra se hicieron con asistencia de IA (Claude y Codex) en diseño, revisión e implementación; las decisiones y la revisión de cada cambio son mías.',
   pageNotFound: 'No se encontró esta página',
   returnHome: 'Volver al inicio',
+  hurstTitle: 'H(t) de NVDA, replay del FOMC del 2026-06-17',
+  hurstDesc: 'Exponente de Hurst estimado con DFA sobre barras de 1 minuto y ventana de 120 barras. Las primeras 120 barras no tienen valor.',
+  hurstCaption: 'Replay de una sola sesión (NVDA, barras de 1 minuto, ventana de 120 barras). Una sesión no es un patrón: ver el límite conocido del proyecto. La línea punteada marca las 14:00 ET; bar_ts es el inicio de cada minuto. Horas en ET (UTC−4, EDT).',
+  hurstGap: 'Sin H: ventana incompleta',
+  hurstAxisX: 'Hora ET (UTC−4, EDT), inicio de cada minuto',
+  hurstAxisY: 'H (DFA)',
+  hurstMin: 'Mínimo: H = {min} a las {minTime} ET',
+  calibrationTitle: 'Calibración del modelo B1 (hipertensión sin presión arterial) en el conjunto de prueba',
+  calibrationDesc: 'Probabilidad media predicha frente a fracción observada de positivos, por bin uniforme de 10, con la diagonal de calibración perfecta.',
+  calibrationCaption: 'Conjunto de prueba, n = {n}. Se muestran los bins con filas; los bins vacíos se omiten y el área de cada punto crece con su conteo. Los bins de las colas tienen pocas filas y son ruidosos. ECE (10 bins uniformes) = {ece}. El conjunto de prueba ya se había observado en DT-1.',
+  calibrationAxisX: 'Probabilidad media predicha',
+  calibrationAxisY: 'Fracción observada de positivos',
+  chartTableToggle: 'Ver tabla de datos',
 } as const;
 
 export type Dictionary = { [Key in keyof typeof es]: (typeof es)[Key] extends readonly string[] ? readonly string[] : string };

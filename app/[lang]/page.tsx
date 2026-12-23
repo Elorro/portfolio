@@ -13,6 +13,8 @@ import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { HurstRegimeChart } from '@/components/HurstRegimeChart';
+import { CalibrationChart } from '@/components/CalibrationChart';
 
 export default async function HomePage({
   params,
@@ -36,8 +38,8 @@ export default async function HomePage({
       <SiteHeader lang={lang} dictionary={dictionary} sections={sections} />
       <main id="main-content" className="site-main">
         <Hero documents={documents} dictionary={dictionary} lang={lang} />
-        {central.length ? <section id="projects"><h2>{dictionary.centralProjects}</h2><div className="central-grid">{central.map(({ document, body }) => <ProjectCard key={document.slug} item={document} body={body} dictionary={dictionary} lang={lang} variant={document.size === 'large' ? 'large' : document.size === 'medium' ? 'medium' : 'small'} />)}</div><div className="epistemic-legend"><details><summary>{dictionary.measured}</summary><p>{dictionary.measuredLegend}</p></details><details><summary>{dictionary.declared}</summary><p>{dictionary.declaredLegend}</p></details></div><div className="declared-metrics">{declarations.map((metric, index) => <p key={`${metric.id}-${index}`}>{metric.label}: {metric.value} <span className="epistemic epistemic-declarado">{dictionary.declared}</span></p>)}</div></section> : null}
-        <CaseStudy documents={documents} dictionary={dictionary} />
+        {central.length ? <section id="projects"><h2>{dictionary.centralProjects}</h2><div className="central-grid">{central.map(({ document, body }) => <ProjectCard key={document.slug} item={document} body={body} dictionary={dictionary} lang={lang} variant={document.size === 'large' ? 'large' : document.size === 'medium' ? 'medium' : 'small'} chart={document.slug === 'hurst-terminal' ? <HurstRegimeChart dictionary={dictionary} lang={lang} /> : undefined} />)}</div><div className="epistemic-legend"><details><summary>{dictionary.measured}</summary><p>{dictionary.measuredLegend}</p></details><details><summary>{dictionary.declared}</summary><p>{dictionary.declaredLegend}</p></details></div><div className="declared-metrics">{declarations.map((metric, index) => <p key={`${metric.id}-${index}`}>{metric.label}: {metric.value} <span className="epistemic epistemic-declarado">{dictionary.declared}</span></p>)}</div></section> : null}
+        <CaseStudy documents={documents} dictionary={dictionary} charts={{ 'hypertension-ml-system': <CalibrationChart dictionary={dictionary} lang={lang} /> }} />
         {support.length ? <section id="support"><h2>{dictionary.supportingProjects}</h2><div className="support-grid">{support.map(({ document, body }) => <SupportCard key={document.slug} item={document} body={body} dictionary={dictionary} lang={lang} />)}</div></section> : null}
         {mentions.length ? <section id="mentions"><h2>{dictionary.mentions}</h2><div className="mention-list">{mentions.map(({ document }) => <MentionRow key={document.slug} item={document} dictionary={dictionary} />)}</div></section> : null}
         <About dictionary={dictionary} />
