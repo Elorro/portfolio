@@ -16,7 +16,8 @@
     "test": "vitest run",
     "site:check": "tsx scripts/site-check.ts",
     "content:check": "tsx scripts/content-check.ts",
-    "prebuild": "npm run site:check && npm run content:check",
+    "charts:check": "tsx scripts/charts-check.ts",
+    "prebuild": "npm run site:check && npm run content:check && npm run charts:check",
     "verify": "SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run lint && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run typecheck && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run test && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run content:check && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run build"
   },
   "dependencies": {

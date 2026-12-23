@@ -88,6 +88,12 @@ body {
 .markdown-body { margin-block: 1.5rem; }
 .markdown-body pre { overflow-x: auto; padding: 1rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: .5rem; }
 .markdown-body code, .metric-item code { font-family: var(--font-mono), monospace; }
+.chart-figure { min-width: 0; margin: 1.5rem 0; padding: 1rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: .75rem; }
+.chart-figure h3 { font-size: 1.1rem; }
+.chart-svg { display: block; width: 100%; height: auto; overflow: visible; font: .7rem var(--font-mono), monospace; }
+.chart-figure figcaption, .chart-figure summary, .chart-figure table { color: var(--text-muted); font-size: .9rem; }
+.chart-figure table { border-collapse: collapse; width: 100%; margin-top: .75rem; text-align: left; }
+.chart-figure th, .chart-figure td { padding: .35rem .5rem; border-bottom: 1px solid var(--border); }
 @media (min-width: 768px) {
   .central-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .central-grid > .project-tilt:has(.project-large) { grid-column: 1 / -1; }

@@ -7,3 +7,4 @@ Generado el 2026-12-22.
 - hypertension-b1-calibration.json: extraído de models/dt4_manifest.json (experimentos.B1_experimento.principal.test)
   en hypertension-ml-system@c704716. sha256 del manifiesto 16fd9bb81b6527aa5ef6ac5b5d06a677a7cc4ea94ebf39540bd417ddaa036d75.
   Solo calibracion, ece_uniform_10 y n_test. Ninguna predicción por fila.
+Zona horaria: declarada por el offset -04:00 de cada bar_ts (decisión del autor, 2026-12-22); el JSON no trae un campo propio.

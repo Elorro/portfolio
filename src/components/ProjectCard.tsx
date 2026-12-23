@@ -4,7 +4,7 @@ import { TiltCard } from './client/TiltCard';
 import { MetricItem } from './MetricItem';
 import { MarkdownBody } from './MarkdownBody';
 
-export function ProjectCard({ item, dictionary, body = '', variant = 'small', lang = 'es' }: { item: ContentDocument; dictionary: Dictionary; body?: string; variant?: 'large' | 'medium' | 'small'; lang?: 'es' | 'en' }) {
+export function ProjectCard({ item, dictionary, body = '', variant = 'small', lang = 'es', chart }: { item: ContentDocument; dictionary: Dictionary; body?: string; variant?: 'large' | 'medium' | 'small'; lang?: 'es' | 'en'; chart?: React.ReactNode }) {
   const secureLink = (value?: string) => value && /^https:\/\//.test(value) ? value : undefined;
   const content = <article id={`project-${item.slug}`} className={`project-card project-${variant}`}>
     <h3>{item.title}</h3><p>{item.tagline}</p>
@@ -19,6 +19,7 @@ export function ProjectCard({ item, dictionary, body = '', variant = 'small', la
     <section className="honest-limit"><h4>{dictionary.honestLimit}</h4><p>{item.honest_limit}</p></section>
     {item.metrics.length ? <div className="metric-list">{item.metrics.map((metric) => <MetricItem key={metric.id} metric={metric} dictionary={dictionary} lang={lang} />)}</div> : null}
     {item.case_study && body ? <details><summary>{dictionary.openDetails}</summary><MarkdownBody body={body} /></details> : null}
+    {chart}
   </article>;
   return variant === 'large' || variant === 'medium' ? <TiltCard className="project-tilt">{content}</TiltCard> : content;
 }
