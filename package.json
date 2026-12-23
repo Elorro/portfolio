@@ -20,6 +20,8 @@
     "verify": "SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run lint && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run typecheck && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run test && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run content:check && SITE_URL=http://localhost:3000 CONTENT_SOURCE=real npm run build"
   },
   "dependencies": {
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "gray-matter": "^4.0.3",
     "motion": "^14.10.1",
     "next": "16.4.6",
@@ -30,6 +32,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
