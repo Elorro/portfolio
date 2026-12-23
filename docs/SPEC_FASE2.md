@@ -157,8 +157,8 @@ ruta; las funciones fallan si reciben un slug duplicado.
   Playwright recorren es y en, móvil y escritorio, y estados por defecto, :focus-visible
   y <details> abierto.
 - Skip link, landmarks, foco visible, orden de tabulación lógico.
-- Gate de movimiento: <MotionConfig reducedMotion="user"> + @media
-  (prefers-reduced-motion) en CSS. Sin hook propio.
+- Gate de movimiento: @media (prefers-reduced-motion) en CSS. Motion se retiró
+  en M4 (ver Apéndice M2).
 - Lighthouse CI (móvil): LCP ≤ 2500 ms, CLS ≤ 0,1, performance ≥ 0,9,
   accessibility ≥ 0,95. Umbrales arbitrarios y ajustables.
 
@@ -196,9 +196,8 @@ Playwright + axe contra `next start`, Lighthouse CI, link-check.
   separados de los fixtures de validación M1.
 - El selector de idioma conserva el fragmento mediante una mejora de cliente
   mínima que solo acepta `#[a-z0-9-]+`; sin JavaScript el enlace base funciona.
-- M2 añade Motion y react-markdown. Motion se limita al proveedor, TiltCard,
-  Freshness y selector de idioma; Markdown se renderiza en servidor y admite
-  únicamente destinos https y fragmentos.
+- M2 añade Motion y react-markdown. Motion se limita al proveedor; Markdown se
+  renderiza en servidor y admite únicamente destinos https y fragmentos.
 - Las secciones usan anclas estables `projects`, `case-study`, `support`,
   `mentions`, `about` y `contact`; las tarjetas usan `project-<slug>`.
 - El orden de proyectos es `order` ascendente y luego `slug`. Las tarjetas
@@ -206,10 +205,13 @@ Playwright + axe contra `next start`, Lighthouse CI, link-check.
   soporte usa una, dos y tres columnas en 1/768/1024px; menciones son filas.
 - Header no sticky, nav sin menú ni JS, skip link, landmarks y un único h1 del
   hero. El foco se marca con `:focus-visible`.
-- TiltCard solo responde a puntero en tarjetas centrales large/medium; con
-  hover none o movimiento reducido queda desactivada. Las islas no controlan
+- Las tarjetas no se mueven con el puntero (decisión del autor, 2026-12-23):
+  inclinar la tarjeta dificultaba pulsar sus enlaces. Las islas no controlan
   contenido ni foco. El brillo del hero es CSS y solo se anima con
-  `prefers-reduced-motion: no-preference`.
+  `prefers-reduced-motion: no-preference`. Motion se retiró en M4 porque ningún
+  componente lo usaba; el gate de movimiento reducido es solo CSS. Si vuelve a
+  haber animaciones de Motion, se reintroduce <MotionConfig
+  reducedMotion="user"> (decisión del autor, 2026-12-23).
 - Markdown no habilita HTML crudo ni GFM, desplaza los headings dos niveles,
   transforma imágenes en su texto alternativo y no abre enlaces en otra pestaña.
 - Las fixtures cubren estados deployed/research/prototype/academic, datos
