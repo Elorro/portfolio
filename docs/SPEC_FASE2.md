@@ -146,7 +146,7 @@ ruta; las funciones fallan si reciben un slug duplicado.
   interpolación. Rotular "replay 2026-06-17", marcar las 14:00 ET, y aclarar en
   el eje que bar_ts es el INICIO del minuto. El JSON debe declarar su zona
   horaria; si no lo hace, detenerse y preguntar al autor.
-- Calibración de hypertension: los 10 bins uniformes de models/dt4_manifest.json.
+- Calibración de hypertension: los bins uniformes de 10 con filas de models/dt4_manifest.json (en B1, 8; los vacíos se omiten).
   Prohibido exportar o derivar predicciones por fila (licencia del dataset
   desconocida).
 - Etiquetas pequeñas en --text-muted.
