@@ -13,8 +13,7 @@ export async function HurstRegimeChart({ dictionary, lang, data: supplied }: { d
   const path = hurstPath(data.series, (row) => x(data.series.indexOf(row)), (row) => y(row.H!));
   const at1400 = data.series.findIndex((row) => localTime(row.bar_ts) === '14:00');
   const minIndex = data.series.indexOf(summary.minimum);
-  const number = (v: number) => formatChartNumber(v, lang, 3);
-  const minLabel = substituteTokens(dictionary.hurstMin, { min: number(summary.minimum.H!), minTime: localTime(summary.minimum.bar_ts) });
+  const minLabel = substituteTokens(dictionary.hurstMin, { min: formatChartNumber(summary.minimum.H!, lang, 3), minTime: localTime(summary.minimum.bar_ts) });
   const titleId = `hurst-title-${lang}`; const descId = `hurst-desc-${lang}`;
   const ticks = ['09:30', '11:00', '12:30', '14:00', '16:00'];
   const tickX = (time: string) => x(time === '16:00' ? data.series.length : Math.max(0, data.series.findIndex((row) => localTime(row.bar_ts) === time)));
@@ -32,10 +31,10 @@ export async function HurstRegimeChart({ dictionary, lang, data: supplied }: { d
     <text x={width / 2} y={height - 2} textAnchor="middle" fill="var(--text-muted)">{dictionary.hurstAxisX.replace(/ET \(UTC−4, EDT\)/, HURST_TIMEZONE_LABEL)}</text>
     <text x="12" y={height / 2} transform={`rotate(-90 12 ${height / 2})`} textAnchor="middle" fill="var(--text-muted)">{dictionary.hurstAxisY}</text>
   </svg><figcaption>{dictionary.hurstCaption}</figcaption><details><summary>{dictionary.chartTableToggle}</summary><table><tbody>
-    <tr><th>{lang === 'es' ? 'Primera barra con H' : 'First bar with H'}</th><td>{localTime(summary.first.bar_ts)} ET</td><td>{number(summary.first.H!)}</td></tr>
-    <tr><th>{lang === 'es' ? 'Mínimo' : 'Minimum'}</th><td>{localTime(summary.minimum.bar_ts)} ET</td><td>{number(summary.minimum.H!)}</td></tr>
-    {[summary.at1359, summary.at1400, summary.at1401].map((row, i) => <tr key={i}><th>{['13:59', '14:00', '14:01'][i]} ET</th><td>{row ? localTime(row.bar_ts) : '—'}</td><td>{row?.H == null ? '—' : number(row.H)}</td></tr>)}
-    <tr><th>{lang === 'es' ? 'Última barra' : 'Last bar'}</th><td>{localTime(summary.last.bar_ts)} ET</td><td>{number(summary.last.H!)}</td></tr>
+    <tr><th>{lang === 'es' ? 'Primera barra con H' : 'First bar with H'}</th><td>{localTime(summary.first.bar_ts)} ET</td><td>{formatChartNumber(summary.first.H!, lang, 3)}</td></tr>
+    <tr><th>{lang === 'es' ? 'Mínimo' : 'Minimum'}</th><td>{localTime(summary.minimum.bar_ts)} ET</td><td>{formatChartNumber(summary.minimum.H!, lang, 3)}</td></tr>
+    {[summary.at1359, summary.at1400, summary.at1401].map((row, i) => <tr key={i}><th>{['13:59', '14:00', '14:01'][i]} ET</th><td>{row ? localTime(row.bar_ts) : '—'}</td><td>{row?.H == null ? '—' : formatChartNumber(row.H, lang, 3)}</td></tr>)}
+    <tr><th>{lang === 'es' ? 'Última barra' : 'Last bar'}</th><td>{localTime(summary.last.bar_ts)} ET</td><td>{formatChartNumber(summary.last.H!, lang, 3)}</td></tr>
     <tr><th>{lang === 'es' ? 'Barras con H' : 'Bars with H'}</th><td colSpan={2}>{summary.withH}</td></tr><tr><th>{lang === 'es' ? 'Barras sin H' : 'Bars without H'}</th><td colSpan={2}>{summary.withoutH}</td></tr>
   </tbody></table></details></figure>;
 }

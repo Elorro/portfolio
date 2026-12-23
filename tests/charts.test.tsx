@@ -48,10 +48,11 @@ describe('server charts', () => {
     expect(substituteTokens('n={n} ECE={ece} min={min} at={minTime}', { n: 4, ece: '0,1', min: '0,2', minTime: '10:01' })).toBe('n=4 ECE=0,1 min=0,2 at=10:01');
   });
   it('formats ECE to four decimals and the Hurst minimum to three', () => {
-    expect(formatChartNumber(0.0079, 'es', 3)).toBe('0,0079');
-    expect(formatChartNumber(0.0079, 'en', 3)).toBe('0.0079');
+    expect(formatChartNumber(0.0079, 'es', 4)).toBe('0,0079');
+    expect(formatChartNumber(0.0079, 'en', 4)).toBe('0.0079');
     expect(formatChartNumber(0.35, 'es', 3)).toBe('0,350');
     expect(formatChartNumber(0.35, 'en', 3)).toBe('0.350');
+    expect(formatChartNumber(0.005, 'es', 3)).toBe('0,005');
   });
   it('summarizes the real data without literal chart values', async () => {
     const data = validateHurst(await fixture<unknown>('hurst'));
